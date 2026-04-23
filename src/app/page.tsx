@@ -119,70 +119,32 @@ function HamburgerButton({
   );
 }
 
-// ─── Sidebar ──────────────────────────────────────────────────
-function Sidebar({
-  isOpen,
-  onClose,
-}: {
-  isOpen: boolean;
-  onClose: () => void;
-}) {
-  const navItems = [
-    { icon: "◆", label: "Dashboard", active: true },
-    { icon: "◈", label: "Muse Feed", active: false },
-    { icon: "◇", label: "Collections", active: false },
-    { icon: "○", label: "Pattern Lab", active: false },
-    { icon: "▽", label: "Archive", active: false },
-  ];
+// ─── Shared nav items data ───────────────────────────────────
+const NAV_ITEMS = [
+  { icon: "◆", label: "Dashboard", active: true },
+  { icon: "◈", label: "Muse Feed", active: false },
+  { icon: "◇", label: "Collections", active: false },
+  { icon: "○", label: "Pattern Lab", active: false },
+  { icon: "▽", label: "Archive", active: false },
+];
 
+// ─── Desktop sidebar (in-flow, always visible) ─────────────
+function DesktopSidebar() {
   return (
-    <aside
-      id="sidebar"
-      role="navigation"
-      aria-label="Main navigation"
-      className={`
-        fixed inset-y-0 left-0 z-40 w-56
-        flex flex-col
-        border-r border-chrome/10 bg-surface
-        shadow-2xl shadow-void/80
-        transition-transform duration-300 ease-in-out
-        ${isOpen ? "translate-x-0" : "-translate-x-full"}
-        /* Desktop: static in-flow, always visible */
-        md:relative md:translate-x-0 md:transition-none md:shadow-none
-      `}
-    >
-      {/* Brand */}
-      <div
-        className="
-          h-16 flex items-center gap-2.5 px-5
-          border-b border-chrome/10
-          pt-[var(--sat,0px)]
-        "
-      >
+    <aside className="hidden md:flex md:flex-col md:shrink-0 md:w-56 border-r border-chrome/10 bg-surface">
+      <div className="h-16 flex items-center gap-2.5 px-5 border-b border-chrome/10">
         <span className="text-magenta text-xl" aria-hidden="true">◈</span>
-        <span className="shimmer-text text-sm font-semibold tracking-widest uppercase">
-          AtelierOS
-        </span>
+        <span className="shimmer-text text-sm font-semibold tracking-widest uppercase">AtelierOS</span>
       </div>
-
-      {/* Nav */}
       <nav className="flex-1 py-4 space-y-1 px-3 overflow-y-auto">
-        {navItems.map((item) => (
+        {NAV_ITEMS.map((item) => (
           <button
             key={item.label}
             type="button"
-            onClick={onClose}
             className={`
-              w-full flex items-center gap-3
-              px-3 min-h-[44px] md:min-h-0 md:py-2.5
-              rounded-lg text-sm font-medium
+              w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium
               transition-all duration-200
-              ${
-                item.active
-                  ? "bg-magenta/10 text-magenta border border-magenta/20 shadow-[inset_0_0_12px_rgba(232,74,232,0.06)]"
-                  : "text-chrome/60 hover:text-chrome hover:bg-surface-raised/50 border border-transparent"
-              }
-              active:bg-surface-raised
+              ${item.active ? "bg-magenta/10 text-magenta border border-magenta/20" : "text-chrome/60 hover:text-chrome hover:bg-surface-raised/50 border border-transparent"}
               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-magenta/50
             `}
             aria-current={item.active ? "page" : undefined}
@@ -192,8 +154,49 @@ function Sidebar({
           </button>
         ))}
       </nav>
+      <AuthBar />
+    </aside>
+  );
+}
 
-      {/* Auth footer */}
+// ─── Mobile sidebar overlay (fixed, outside flex flow) ──────
+function MobileSidebarOverlay({ onClose }: { onClose: () => void }) {
+  return (
+    <aside
+      id="sidebar"
+      role="navigation"
+      aria-label="Main navigation"
+      className="
+        md:hidden
+        fixed inset-y-0 left-0 z-40 w-56
+        flex flex-col
+        border-r border-chrome/10 bg-surface
+        shadow-2xl shadow-void/80
+      "
+    >
+      <div className="h-16 flex items-center gap-2.5 px-5 border-b border-chrome/10 pt-[var(--sat,0px)]">
+        <span className="text-magenta text-xl" aria-hidden="true">◈</span>
+        <span className="shimmer-text text-sm font-semibold tracking-widest uppercase">AtelierOS</span>
+      </div>
+      <nav className="flex-1 py-4 space-y-1 px-3 overflow-y-auto">
+        {NAV_ITEMS.map((item) => (
+          <button
+            key={item.label}
+            type="button"
+            onClick={onClose}
+            className={`
+              w-full flex items-center gap-3 px-3 min-h-[44px] rounded-lg text-sm font-medium
+              transition-all duration-200
+              ${item.active ? "bg-magenta/10 text-magenta border border-magenta/20" : "text-chrome/60 hover:text-chrome hover:bg-surface-raised/50 border border-transparent"}
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-magenta/50
+            `}
+            aria-current={item.active ? "page" : undefined}
+          >
+            <span className="w-4 text-center shrink-0" aria-hidden="true">{item.icon}</span>
+            {item.label}
+          </button>
+        ))}
+      </nav>
       <div className="pb-[var(--sab,0px)]">
         <AuthBar />
       </div>
@@ -476,17 +479,20 @@ export default function Dashboard() {
 
   return (
     <div className="flex min-h-dvh w-full">
-      {/* ── Mobile sidebar backdrop ───────────────────────── */}
-      {sidebarOpen && (
-        <div
-          className="fixed inset-0 z-30 bg-void/60 backdrop-blur-sm md:hidden motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200"
-          onClick={handleSidebarClose}
-          aria-hidden="true"
-        />
-      )}
+      {/* ── Desktop sidebar (in flex flow, always visible on md+) ── */}
+      <DesktopSidebar />
 
-      {/* ── Sidebar ──────────────────────────────────────── */}
-      <Sidebar isOpen={sidebarOpen} onClose={handleSidebarClose} />
+      {/* ── Mobile sidebar backdrop + overlay (fixed, outside flex flow) ── */}
+      {sidebarOpen && (
+        <>
+          <div
+            className="fixed inset-0 z-30 bg-void/60 backdrop-blur-sm md:hidden"
+            onClick={handleSidebarClose}
+            aria-hidden="true"
+          />
+          <MobileSidebarOverlay onClose={handleSidebarClose} />
+        </>
+      )}
 
       {/* ── Main content area ─────────────────────────────── */}
       <main
