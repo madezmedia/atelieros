@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/* ============================================================
+   LUMINOUS DEPTH THEME — AtelierOS Manifestation Dashboard
+   Primary:  #E84AE8 (Magenta)
+   Chrome:   #B0B8C4 → #8A94A6 (metallic gradients)
+   Gold:     #D4AF37 → #F0D060 (warm accents)
+   Ground:   #0A0A0F (deep void)
+   Surface:  #12121A → #1A1A28 (layered depth)
+   ============================================================ */
+
+@theme inline {
+  --color-magenta: #E84AE8;
+  --color-magenta-light: #F07AF0;
+  --color-magenta-dark: #C03AC0;
+  --color-magenta-glow: rgba(232, 74, 232, 0.4);
+
+  --color-chrome: #B0B8C4;
+  --color-chrome-light: #C8D0DC;
+  --color-chrome-dark: #8A94A6;
+  --color-chrome-glow: rgba(176, 184, 196, 0.3);
+
+  --color-gold: #D4AF37;
+  --color-gold-light: #F0D060;
+  --color-gold-dark: #B8922E;
+  --color-gold-glow: rgba(212, 175, 55, 0.35);
+
+  --color-void: #0A0A0F;
+  --color-surface: #12121A;
+  --color-surface-raised: #1A1A28;
+  --color-surface-hover: #22223A;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ---------- Base layers ---------- */
+body {
+  background: var(--color-void);
+  color: var(--color-chrome);
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+
+/* ---------- Glass-chrome utility ---------- */
+@utility glass-chrome {
+  background: linear-gradient(
+    135deg,
+    rgba(18, 18, 26, 0.85) 0%,
+    rgba(26, 26, 40, 0.75) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(176, 184, 196, 0.12);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(176, 184, 196, 0.06),
+    0 0 60px rgba(232, 74, 232, 0.03);
+}
+
+@utility glass-chrome-hover {
+  &:hover {
+    border-color: rgba(176, 184, 196, 0.25);
+    box-shadow:
+      0 12px 48px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(176, 184, 196, 0.1),
+      0 0 80px rgba(232, 74, 232, 0.06);
+  }
+}
+
+/* ---------- Magenta glow ring ---------- */
+@utility glow-magenta {
+  box-shadow:
+    0 0 20px rgba(232, 74, 232, 0.15),
+    0 0 60px rgba(232, 74, 232, 0.06),
+    inset 0 0 20px rgba(232, 74, 232, 0.04);
+}
+
+/* ---------- Gold accent line ---------- */
+@utility accent-gold-top {
+  border-top: 2px solid transparent;
+  border-image: linear-gradient(90deg, transparent, var(--color-gold), transparent) 1;
+}
+
+/* ---------- Chrome divider ---------- */
+@utility divider-chrome {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(176, 184, 196, 0.3), transparent);
+}
+
+/* ---------- Metallic shimmer keyframe ---------- */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@utility shimmer-text {
+  background: linear-gradient(
+    90deg,
+    var(--color-chrome) 0%,
+    var(--color-chrome-light) 25%,
+    var(--color-gold-light) 50%,
+    var(--color-chrome) 75%,
+    var(--color-chrome) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ---------- Magenta pulse ---------- */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@utility pulse-magenta {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(176, 184, 196, 0.2);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 74, 232, 0.3);
+}
