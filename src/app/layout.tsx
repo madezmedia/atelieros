@@ -45,12 +45,15 @@ export default function RootLayout({
       >
         <body
           className="
-            min-h-full min-h-dvh flex overflow-x-hidden
+            min-h-dvh overflow-x-hidden
             /* Safe-area padding for notch / home indicator — values
-               fall back to 0px when env() is unsupported. */
+               fall back to 0px when env() is unsupported.
+               Left safe-area is *not* applied as body padding because
+               it can create unwanted gaps on devices that report a
+               non-zero safe-area-inset-left (common with in-app
+               browsers and certain display modes). */
             pt-[var(--sat)]
             pb-[var(--sab)]
-            pl-[var(--sal)]
             pr-[var(--sar)]
           "
         >

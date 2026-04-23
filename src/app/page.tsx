@@ -498,7 +498,7 @@ export default function Dashboard() {
       <main
         id="main-content"
         className="
-          flex-1 min-w-0
+          flex-1 min-w-0 w-full
           overflow-y-auto
           /* Apply bottom safe area padding to the scrolling container */
           pb-[var(--sab,0px)]
@@ -538,7 +538,7 @@ export default function Dashboard() {
         </header>
 
         {/* ── Content ──────────────────────────────────────── */}
-        <div className="p-4 md:p-6 space-y-4 md:space-y-6 max-w-7xl mx-auto">
+        <div className="p-4 md:p-6 space-y-4 md:space-y-6 max-w-7xl mx-0 md:mx-auto">
           {/* Quick Stats — mobile-first grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
             {quickStats.map((s) => (
